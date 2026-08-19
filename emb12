@@ -1,0 +1,13 @@
+#include <reg51.h>
+
+unsigned int num1 = 0x1234;
+unsigned int num2 = 0x0002;
+
+unsigned long result;
+
+void main(void)
+{
+    result = (unsigned long)num1 * (unsigned long)num2;
+
+    while(1);
+}
