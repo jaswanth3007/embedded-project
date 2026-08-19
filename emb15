@@ -1,0 +1,23 @@
+#include <reg51.h>
+
+void main(void)
+{
+    unsigned char hex_data = 0xCF;
+    unsigned int decimal_value;
+    unsigned char hundreds, tens, units;
+
+    // Convert hexadecimal value to decimal
+    decimal_value = hex_data;
+
+    // Extract decimal digits
+    hundreds = decimal_value / 100;
+    tens = (decimal_value / 10) % 10;
+    units = decimal_value % 10;
+
+    // Display digits on ports
+    P0 = hundreds;
+    P1 = tens;
+    P2 = units;
+
+    while(1);
+}

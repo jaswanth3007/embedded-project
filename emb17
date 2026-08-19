@@ -1,0 +1,35 @@
+#include <reg51.h>
+
+void UART_Init(void)
+{
+    TMOD = 0x20;        // Timer 1, Mode 2 (8-bit auto reload)
+    TH1  = 0xFD;        // 9600 baud rate for 11.0592 MHz crystal
+
+    SCON = 0x50;        // Serial Mode 1, 8-bit UART, receiver enabled
+
+    TR1 = 1;             // Start Timer 1
+
+    ES = 1;              // Enable Serial Interrupt
+    EA = 1;              // Enable Global Interrupt
+}
+
+void UART_ISR(void) interrupt 4
+{
+    if (RI == 1)
+    {
+        RI = 0;          // Clear Receive Interrupt flag
+
+        SBUF = SBUF;     // Transmit received character
+        TI = 0;          // Clear Transmit Interrupt flag
+    }
+}
+
+void main(void)
+{
+    UART_Init();
+
+    while(1)
+    {
+        // Wait for UART interrupt
+    }
+}
